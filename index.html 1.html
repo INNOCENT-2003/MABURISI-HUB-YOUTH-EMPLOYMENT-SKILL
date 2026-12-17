@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MABURISI HUB | Youth Employment & Skills</title>
+<style>
+:root{--green:#8bc53f;--deep:#236b46;--teal:#59c9c7;--ink:#202b35;--muted:#89939c;--line:#edf0f2;--bg:#f7f9fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#e9f7f6;color:var(--ink)}
+.app{max-width:1600px;min-height:100vh;margin:auto;background:white;display:flex;box-shadow:0 8px 35px #174c4a22}
+.sidebar{width:245px;flex-shrink:0;background:#fff;border-right:1px solid #edf0f0;padding:25px 0;display:flex;flex-direction:column}
+.brand{padding:10px 25px 35px;text-align:center}.brand-mark{width:70px;height:62px;margin:auto auto 9px;display:grid;place-items:center;color:var(--green);font-size:48px}.brand h1{font-size:23px;letter-spacing:2px;color:var(--green);margin:0}.brand small{display:block;color:#8a969b;font-size:10px;letter-spacing:1.5px;margin-top:5px}
+.nav-title{font-size:10px;color:#aab2b7;letter-spacing:1.5px;padding:12px 27px 8px}.nav a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#38444c;padding:15px 26px;margin:2px 0;font-size:14px;border-left:4px solid transparent}.nav a .ico{width:19px;text-align:center;font-size:17px}.nav a.active,.nav a:hover{background:#f1f8e9;color:#78b932;border-left-color:var(--green)}
+.sidebar-bottom{margin-top:auto;padding:18px 22px}.helpbox{background:#f3f9ed;border-radius:12px;padding:16px;font-size:12px;line-height:1.5;color:#5d6d55}.helpbox strong{display:block;color:#3c6231;margin-bottom:5px}
+.main{min-width:0;flex:1}.topbar{height:82px;border-bottom:1px solid #f0f1f2;display:flex;align-items:center;padding:0 30px;gap:20px}.search{height:46px;max-width:760px;flex:1;border:1px solid #dfe4e6;border-radius:7px;display:flex;align-items:center;padding:0 15px;color:#a2a9ad}.search input{border:0;outline:0;width:100%;font-size:15px;padding:10px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:23px;color:#9ca5aa;font-size:20px}.avatar{width:38px;height:38px;border-radius:50%;background:#eaf4df;color:#6da92f;display:grid;place-items:center;font-weight:bold;font-size:14px}
+.content{padding:27px 30px 45px}.welcome h2{font-size:30px;margin:0 0 7px;color:#9aa1a5;font-weight:600}.welcome p{margin:0;color:#9aa1a5;font-size:16px}.welcome p b{color:#59646b}
+.marquee{margin:25px 0 25px;background:#eef8e7;border-left:4px solid var(--green);border-radius:5px;padding:12px 0;color:#527b31;font-size:13px;overflow:hidden;white-space:nowrap}.marquee span{display:inline-block;padding-left:100%;animation:scroll 25s linear infinite}@keyframes scroll{to{transform:translateX(-100%)}}
+.section-title{font-size:26px;font-weight:500;margin:0 0 20px;color:#222}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{min-height:165px;border-radius:13px;padding:20px 19px;position:relative;overflow:hidden}.card.green{background:#f0f8e9}.card.gold{background:#fff8e8}.card.blue{background:#eaf5ff}.card.purple{background:#f1edff}.card-head{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:600}.card-head i{font-style:normal;font-size:25px}.card strong{display:block;font-size:24px;margin:18px 0 7px}.card p{font-size:12px;color:#7d888d;margin:0}.bubble{position:absolute;right:18px;bottom:30px;width:54px;height:54px;border:4px solid var(--green);border-radius:50%;display:grid;place-items:center;color:#6ea936;font-size:12px;font-weight:bold;background:#ffffff88}
+.lower{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:35px}.panel{border:1px solid #edf0f2;border-radius:12px;padding:21px;background:white;min-width:0}.panel h3{font-size:19px;font-weight:500;margin:0 0 20px}.table-head,.row{display:grid;grid-template-columns:1.5fr .8fr .7fr;gap:10px;align-items:center}.table-head{color:#a1a8ad;font-size:11px;font-weight:bold;padding-bottom:12px;border-bottom:1px solid var(--line)}.row{padding:15px 0;border-bottom:1px solid #f0f2f3;font-size:12px}.row:last-child{border:0}.role{display:flex;gap:10px;align-items:center}.role-icon{width:34px;height:34px;border-radius:9px;background:#eff8e9;display:grid;place-items:center;font-size:17px}.role b{display:block;font-size:13px;margin-bottom:4px}.role small{color:#9aa2a6}.badge{display:inline-block;padding:5px 9px;border-radius:4px;background:#eef8e8;color:#6da934;font-size:11px}.badge.blue{background:#eaf4ff;color:#3889c9}
+.chart{height:190px;display:flex;align-items:end;justify-content:space-around;padding:15px 10px 0;border-bottom:1px solid #dfe4e7;background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,#f0f2f3 46px)}.bar-wrap{height:100%;display:flex;align-items:end;gap:7px;position:relative}.bar{width:28px;border-radius:5px 5px 0 0;background:#a9d9e9}.bar.alt{background:#b9df91}.chart-labels{display:flex;justify-content:space-around;color:#a0a7ab;font-size:10px;padding-top:9px}.tips{margin-top:22px;background:#f6f9fc;border-radius:10px;padding:15px;font-size:12px;line-height:1.6;color:#65737b}.tips b{color:#33434b}
+.row[role="button"]{cursor:pointer}.row[role="button"]:hover,.row[role="button"]:focus-visible{background:#f8fbf6;outline:none}.row[role="button"]:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+.opportunity-dialog{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:0;border-radius:10px;padding:0;color:var(--ink);box-shadow:0 20px 60px #102a2633}.opportunity-dialog::backdrop{background:#14231f88}.dialog-content{padding:25px}.dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.dialog-top h2{font-size:23px;margin:0 0 7px}.dialog-meta{color:#738087;font-size:13px;margin:0}.dialog-close{width:36px;height:36px;flex-shrink:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:#5e6a70;font-size:20px;cursor:pointer}.dialog-content h3{font-size:14px;margin:24px 0 7px}.dialog-content p{font-size:14px;line-height:1.6;color:#59666d;margin:0}.dialog-content .detail-note{margin-top:20px;padding:12px 14px;background:#f3f9ed;border-left:3px solid var(--green);font-size:12px;color:#53634d}
+.job-resources{margin-top:22px}.job-resources h3{margin-bottom:6px}.job-resources-intro{font-size:13px;color:#78848a;margin:0 0 18px}.resource-groups{display:grid;grid-template-columns:1fr 1fr;gap:28px}.resource-group h4{font-size:12px;color:#77838a;text-transform:uppercase;margin:0 0 10px}.resource-links{display:grid;gap:8px}.resource-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#236b46;text-decoration:none;font-size:13px;padding:10px 12px;border:1px solid var(--line);border-radius:5px}.resource-links a:hover,.resource-links a:focus-visible{background:#f3f9ed;outline:2px solid var(--green);outline-offset:1px}.resource-links a span{color:#929da2;font-size:11px}
+.footer{border-top:1px solid #f0f2f3;padding:18px 30px;color:#a2aaae;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:210px}.lower{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:10px 0;border-right:0;border-bottom:1px solid #eee}.brand{padding:8px}.brand-mark{display:none}.brand h1{font-size:19px}.nav{display:flex;overflow-x:auto}.nav-title,.sidebar-bottom{display:none}.nav a{white-space:nowrap;padding:12px;border-left:0;border-bottom:3px solid transparent}.nav a.active{border-left:0;border-bottom-color:var(--green)}.topbar{height:65px;padding:0 14px}.top-actions{gap:12px}.content{padding:20px 15px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px;min-height:150px}.card strong{font-size:19px}.bubble{width:43px;height:43px;right:10px;bottom:22px}.welcome h2{font-size:25px}.footer{padding:15px;flex-direction:column}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.resource-groups{grid-template-columns:1fr;gap:20px}.table-head,.row{grid-template-columns:1.4fr .7fr}.table-head span:last-child,.row>span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">🎓</div><h1>MABURISI HUB</h1><small>YOUTH • EMPLOYMENT • SKILLS</small></div>
+  <div class="nav-title">MAIN MENU</div>
+  <nav class="nav">
+    <a class="active" href="#dashboard"><span class="ico">◉</span>Dashboard</a>
+    <a href="#opportunities"><span class="ico">💼</span>Job Opportunities</a>
+    <a href="#training"><span class="ico">🎓</span>Skills & Training</a>
+    <a href="#career"><span class="ico">🧭</span>Career Guidance</a>
+    <a href="#applications"><span class="ico">📄</span>My Applications</a>
+    <a href="#resources"><span class="ico">📚</span>Youth Resources</a>
+    <a href="#support"><span class="ico">ⓘ</span>Support Center</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="helpbox"><strong>Need a hand?</strong>Explore career resources or contact our support team for guidance on your next opportunity.</div></div>
+</aside>
+<main class="main" id="dashboard">
+<header class="topbar">
+  <div class="search">⌕ <input id="searchInput" type="search" placeholder="Search jobs, training, skills and opportunities..."></div>
+  <div class="top-actions"><span title="Messages">☏</span><span title="Notifications">♧</span><div class="avatar">MH</div></div>
+</header>
+<div class="content">
+  <section class="welcome"><h2>Dashboard</h2><p>Welcome to <b>MABURISI HUB</b> — discover opportunities, build skills and shape your future.</p></section>
+  <div class="marquee"><span>🚀 Your future starts today! &nbsp; • &nbsp; Discover new job opportunities &nbsp; • &nbsp; Build in-demand digital skills &nbsp; • &nbsp; Find internships and scholarships &nbsp; • &nbsp; Prepare your CV and get career-ready &nbsp; • &nbsp; Keep learning, keep growing!</span></div>
+  <h2 class="section-title">Overview</h2>
+  <section class="cards">
+    <article class="card gold"><div class="card-head"><i>💼</i>Job Opportunities</div><strong>Explore Jobs</strong><p>Public and private sector vacancies</p><div class="bubble">01</div></article>
+    <article class="card green"><div class="card-head"><i>🎓</i>Skills Development</div><strong>Learn & Grow</strong><p>Training, courses and certifications</p><div class="bubble">02</div></article>
+    <article class="card purple"><div class="card-head"><i>🧑‍💻</i>Internships</div><strong>Gain Experience</strong><p>Practical learning and work exposure</p><div class="bubble" style="border-color:#9b83df;color:#8c72d4">03</div></article>
+    <article class="card blue"><div class="card-head"><i>🧭</i>Career Support</div><strong>Get Guidance</strong><p>CV writing, interviews and career advice</p><div class="bubble" style="border-color:#3199e5;color:#3199e5">04</div></article>
+  </section>
+  <section class="lower">
+    <div class="panel" id="opportunities"><h3>Featured Opportunities</h3>
+      <div class="table-head"><span>OPPORTUNITY</span><span>CATEGORY</span><span>STATUS</span></div>
+      <div class="row" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View details for Graduate Trainee Programme"><div class="role"><div class="role-icon">💼</div><div><b>Graduate Trainee Programme</b><small>Entry-level • Rwanda</small></div></div><span>Employment</span><span><i class="badge">Explore</i></span></div>
+      <div class="row" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View details for Digital Skills Internship"><div class="role"><div class="role-icon">🧑‍💻</div><div><b>Digital Skills Internship</b><small>Skills development</small></div></div><span>Internship</span><span><i class="badge blue">Explore</i></span></div>
+      <div class="row" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View details for Business & Entrepreneurship"><div class="role"><div class="role-icon">📊</div><div><b>Business & Entrepreneurship</b><small>Training opportunity</small></div></div><span>Training</span><span><i class="badge">Explore</i></span></div>
+      <div class="row" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View details for Youth Innovation Challenge"><div class="role"><div class="role-icon">🌱</div><div><b>Youth Innovation Challenge</b><small>Young innovators</small></div></div><span>Competition</span><span><i class="badge blue">Explore</i></span></div>
+    </div>
+    <div class="panel" id="training"><h3>Youth Skills Pathway</h3><div style="font-size:12px;color:#9aa2a6">Build the skills employers are looking for</div>
+      <div class="chart"><div class="bar-wrap"><div class="bar" style="height:48%"></div><div class="bar alt" style="height:70%"></div></div><div class="bar-wrap"><div class="bar" style="height:65%"></div><div class="bar alt" style="height:85%"></div></div><div class="bar-wrap"><div class="bar" style="height:40%"></div><div class="bar alt" style="height:62%"></div></div><div class="bar-wrap"><div class="bar" style="height:75%"></div><div class="bar alt" style="height:95%"></div></div><div class="bar-wrap"><div class="bar" style="height:55%"></div><div class="bar alt" style="height:78%"></div></div></div>
+      <div class="chart-labels"><span>Digital</span><span>Business</span><span>Career</span><span>ICT</span><span>Soft skills</span></div>
+      <div class="tips"><b>Career tip of the day</b><br>Keep your CV updated, highlight practical achievements and tailor every application to the opportunity. Small steps today can open doors tomorrow.</div>
+    </div>
+  </section>
+  <section class="panel job-resources" aria-labelledby="jobResourcesHeading">
+    <h3 id="jobResourcesHeading">Find More Opportunities</h3>
+    <p class="job-resources-intro">Browse official Rwanda employment resources and trusted job-listing platforms.</p>
+    <div class="resource-groups">
+      <div class="resource-group">
+        <h4>Government resources</h4>
+        <div class="resource-links">
+          <a href="https://www.mifotra.gov.rw/" target="_blank" rel="noopener noreferrer">MIFOTRA <span>Ministry website ↗</span></a>
+          <a href="https://e-recruitment.mifotra.gov.rw/#/e-recruitment" target="_blank" rel="noopener noreferrer">Public Service E-Recruitment <span>Government vacancies ↗</span></a>
+          <a href="https://internship.rw/" target="_blank" rel="noopener noreferrer">Rwanda National Internship Programme <span>Internships ↗</span></a>
+          <a href="https://www.lmis.rw/" target="_blank" rel="noopener noreferrer">Rwanda Labour Market Information System <span>Labour market data ↗</span></a>
+        </div>
+      </div>
+      <div class="resource-group">
+        <h4>Job-listing platforms</h4>
+        <div class="resource-links">
+          <a href="https://www.jobinrwanda.com/jobs/all" target="_blank" rel="noopener noreferrer">Job in Rwanda <span>Browse listings ↗</span></a>
+          <a href="https://www.brightermonday.co.rw/jobs" target="_blank" rel="noopener noreferrer">BrighterMonday Rwanda <span>Browse listings ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="lower" style="margin-top:22px">
+    <div class="panel" id="career"><h3>Build Your Career</h3><p style="font-size:13px;color:#77838a;line-height:1.7">MABURISI HUB connects young people with useful information and pathways to employment. Prepare a strong CV, practise interview skills, explore internships and keep developing practical skills.</p></div>
+    <div class="panel" id="resources"><h3>Explore More Resources</h3><p style="font-size:13px;color:#77838a;line-height:1.7">Find guidance on job applications, entrepreneurship, digital literacy, scholarships and professional development. Take charge of your learning journey.</p></div>
+  </section>
+</div>
+<footer class="footer"><span>© 2026 MABURISI HUB. Youth Employment & Skills Development.</span><span>Empowering Youth • Connecting Opportunities • Building Futures</span></footer>
+</main>
+</div>
+<dialog class="opportunity-dialog" id="opportunityDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-content">
+    <div class="dialog-top"><div><h2 id="dialogTitle"></h2><p class="dialog-meta" id="dialogMeta"></p></div><button class="dialog-close" type="button" aria-label="Close details">×</button></div>
+    <h3>About this opportunity</h3><p id="dialogDescription"></p>
+    <h3>Who it's for</h3><p id="dialogAudience"></p>
+    <h3>How to prepare</h3><p id="dialogPreparation"></p>
+    <p class="detail-note">Availability and application requirements may vary. Confirm current details with the organization offering this opportunity.</p>
+  </div>
+</dialog>
+<script>
+const search=document.getElementById('searchInput');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.row,.card,.panel').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(q)||!q?'':'none'});});
+document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));link.classList.add('active')}));
+const opportunityDetails=[
+  {title:'Graduate Trainee Programme',meta:'Employment • Entry-level • Rwanda',description:'A starting point for graduates to build practical workplace experience through structured training and hands-on assignments.',audience:'Recent graduates interested in developing professional skills and exploring an entry-level career path.',preparation:'Prepare an up-to-date CV, academic records and a short summary of the skills or projects most relevant to your interests.'},
+  {title:'Digital Skills Internship',meta:'Internship • Skills development',description:'A practical learning opportunity focused on applying digital skills in a workplace setting and gaining experience on real projects.',audience:'Young people developing an interest in technology, digital tools or related career paths.',preparation:'Highlight relevant coursework, personal projects and digital tools you have used. Include links to work samples if available.'},
+  {title:'Business & Entrepreneurship',meta:'Training • Business development',description:'A training opportunity to build foundational knowledge in starting, planning and growing a business.',audience:'Aspiring entrepreneurs and young people interested in turning an idea into a practical venture.',preparation:'Bring a business idea or area of interest, and be ready to describe the people it could help and the problem it addresses.'},
+  {title:'Youth Innovation Challenge',meta:'Competition • Young innovators',description:'A chance to develop and present an innovative idea that responds to a community or social need.',audience:'Young innovators interested in collaboration, problem-solving and creating useful solutions.',preparation:'Outline the problem, your proposed solution, who would benefit and the first steps needed to test your idea.'}
+];
+const opportunityDialog=document.getElementById('opportunityDialog');
+const opportunityRows=document.querySelectorAll('#opportunities .row');
+function showOpportunityDetails(index){
+  const details=opportunityDetails[index];
+  document.getElementById('dialogTitle').textContent=details.title;
+  document.getElementById('dialogMeta').textContent=details.meta;
+  document.getElementById('dialogDescription').textContent=details.description;
+  document.getElementById('dialogAudience').textContent=details.audience;
+  document.getElementById('dialogPreparation').textContent=details.preparation;
+  opportunityDialog.showModal();
+}
+opportunityRows.forEach((row,index)=>{
+  row.addEventListener('click',()=>showOpportunityDetails(index));
+  row.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showOpportunityDetails(index)}});
+});
+opportunityDialog.querySelector('.dialog-close').addEventListener('click',()=>opportunityDialog.close());
+</script>
+</body>
+</html>
